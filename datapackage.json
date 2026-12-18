@@ -1,0 +1,178 @@
+{
+  "name": "eu-budget-by-country",
+  "title": "EU budget by country: who pays in and who gets back",
+  "description": "What each EU member state pays into the EU budget and what the EU spends in it, every year since 2000. Germany is the biggest net contributor every year, about €17 billion in 2025; Poland has been the biggest net receiver in most years since 2009.",
+  "keywords": [
+    "eu budget by country",
+    "eu net contributors",
+    "eu net receivers",
+    "eu budget contributions",
+    "operating budgetary balance",
+    "eu spending by member state"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International. © European Union, 1995-2026; Commission reuse policy (Decision 2011/833/EU). Source: European Commission, EU budget spending and revenue 2000-2025.",
+      "path": "https://commission.europa.eu/legal-notice_en"
+    }
+  ],
+  "sources": [
+    {
+      "title": "European Commission, EU spending and revenue 2000-2025 (data workbook, one sheet per year)",
+      "path": "https://commission.europa.eu/document/download/9f334bee-d097-4b68-8f93-2225eabeb631_en?filename=eu_budget_spending_and_revenue_2000-2025.xlsx"
+    },
+    {
+      "title": "European Commission, EU spending and revenue (page)",
+      "path": "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/spending-and-revenue_en"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "status": "enriched",
+  "resources": [
+    {
+      "path": "data/eu-budget-by-country.csv",
+      "name": "budget-by-country",
+      "title": "EU budget spending, contributions and net balance by member state and year (EUR million)",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "country_code"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Budget year."
+          },
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "EU country code as used by the Commission (EL = Greece, UK = United Kingdom)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name."
+          },
+          {
+            "name": "expenditure",
+            "type": "number",
+            "description": "EU budget spending allocated to the country (the workbook's TOTAL EXPENDITURE row), excluding NextGenerationEU and other spending from earmarked revenue.",
+            "unit": "EUR million"
+          },
+          {
+            "name": "national_contributions",
+            "type": "number",
+            "description": "The country's national contributions: VAT-, GNI- and (from 2021) plastics-based own resources with corrections, balances and adjustments, excluding customs duties. Up to 2020 the workbook's TOTAL national contribution row; from 2021 total own resources minus customs duties and sugar levies plus total balances and adjustments.",
+            "unit": "EUR million"
+          },
+          {
+            "name": "own_resources_total",
+            "type": "number",
+            "description": "All own resources from the country, including customs duties and sugar levies collected there (net of the share kept for collection costs) and, from 2021, balances and adjustments.",
+            "unit": "EUR million"
+          },
+          {
+            "name": "net_balance",
+            "type": "number",
+            "description": "Crude net balance: expenditure minus national contributions. Positive = net receiver. Not the Commission's official operating budgetary balance.",
+            "unit": "EUR million"
+          },
+          {
+            "name": "ngeu_expenditure",
+            "type": "number",
+            "description": "NextGenerationEU recovery spending in the country (from 2021; empty before), financed by EU borrowing and not included in expenditure.",
+            "unit": "EUR million"
+          },
+          {
+            "name": "gni",
+            "type": "number",
+            "description": "Gross national income, as given in the workbook.",
+            "unit": "EUR million"
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "net-balance-2025",
+      "title": "Germany pays about €17 billion more into the EU budget than it gets back, more than twice as much as France",
+      "description": "Crude net balance with the EU budget in 2025 (EU spending in the country minus its national contributions), EUR billion. Belgium and Luxembourg appear as receivers because the EU's institutions and their spending are based there. Excludes NextGenerationEU recovery funds.",
+      "resources": [
+        "budget-by-country"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 560,
+        "transform": [
+          {
+            "filter": "datum.year == 2025"
+          },
+          {
+            "calculate": "toNumber(datum.net_balance) / 1000",
+            "as": "bn"
+          },
+          {
+            "calculate": "datum.bn < 0 ? 'Net contributor' : 'Net receiver'",
+            "as": "side"
+          }
+        ],
+        "mark": {
+          "type": "bar"
+        },
+        "encoding": {
+          "y": {
+            "field": "country",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "bn",
+              "order": "ascending"
+            }
+          },
+          "x": {
+            "field": "bn",
+            "type": "quantitative",
+            "title": "Net balance with the EU budget, 2025 (€ billion)"
+          },
+          "color": {
+            "field": "side",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Net contributor",
+                "Net receiver"
+              ],
+              "range": [
+                "#111827",
+                "#8b929d"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "country",
+              "title": "Country"
+            },
+            {
+              "field": "bn",
+              "title": "€ billion",
+              "type": "quantitative",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
