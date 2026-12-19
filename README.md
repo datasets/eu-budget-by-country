@@ -1,4 +1,4 @@
-What each EU member state pays into the EU budget and what the EU spends in it, every year since 2000. Germany is the biggest net contributor every year, about €17 billion in 2025; Poland has been the biggest net receiver in most years since 2009. From the European Commission's annual figures on EU spending and revenue.
+Germany is the EU budget's biggest net contributor every year, about €17 billion in 2025, and Poland has been the biggest net receiver in most years since 2009. What each EU member state pays into the EU budget and what the EU spends in it, every year since 2000. From the European Commission's annual figures on EU spending and revenue.
 
 This is a frozen snapshot of the 2000-2025 edition, retrieved on 19 December 2026 (see Upkeep).
 
